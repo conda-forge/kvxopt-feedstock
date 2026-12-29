@@ -30,6 +30,6 @@ export KVXOPT_SUITESPARSE_INC_DIR="${PREFIX}/include/suitesparse"
 
 export SETUPTOOLS_SCM_PRETEND_VERSION="$PKG_VERSION"
 
-$PYTHON setup.py install --single-version-externally-managed --record=record.txt
+$PYTHON -m pip install . -vv --no-deps --no-build-isolation
 
 cp src/C/kvxopt.h ${PREFIX}/include

@@ -1,5 +1,5 @@
 {% set version = "1.3.3.4" %}
-{% set suitesparse_for_win_version = "7.7.0" %}
+{% set suitesparse_for_win_version = "7.14.1" %}
 
 # This recipe is based on CVXOPT's recipe:
 # https://github.com/conda-forge/cvxopt-feedstock/blob/master/recipe
@@ -14,12 +14,11 @@ source:
 
   # on windows, building suitesparse in directly works much better than trying to build it separately and link it in
   - url: https://github.com/DrTimothyAldenDavis/SuiteSparse/archive/v{{ suitesparse_for_win_version }}.tar.gz  # [win]
-    sha256: 529b067f5d80981f45ddf6766627b8fc5af619822f068f342aab776e683df4f3  # [win]
+    sha256: 81e560e1f74546df139edb765b3f5bc865866da23062312ffe8fd821063c8397  # [win]
     folder: suitesparse  # [win]
 
 
 build:
-  skip: true  # [py<35]
   number: 0
 
 requirements:
@@ -32,13 +31,14 @@ requirements:
     - libblas
     - liblapack
     - python
-    - setuptools
+    - pip
+    - setuptools >=77.0.3
     - gsl
     - fftw
     - dsdp
     - glpk
     - libosqp >=1.0.0
-    # suitesparse is linked against on windows, and compiled-in on windows, because yeah, windows.
+    # suitesparse is linked against on unix, and compiled in on windows.
     - suitesparse          # [not win]
     - setuptools_scm  # For versioning
   run:
@@ -54,9 +54,11 @@ requirements:
 test:
   imports:
     - kvxopt
+    - kvxopt.amd
     - kvxopt.base
     - kvxopt.blas
     - kvxopt.cholmod
+    - kvxopt.dsdp
     - kvxopt.lapack
     - kvxopt.misc_solvers
     - kvxopt.umfpack
@@ -64,22 +66,27 @@ test:
     - kvxopt.fftw
     - kvxopt.klu
     - kvxopt.osqp
-    - kvxopt.fftw
     - kvxopt.gsl
-    - kvxopt.glpk
   source_files:
     - tests/*
     - examples/*
   requires:
+    - pip
     - pytest
+  commands:
+    - pip check
 
 about:
-  home: https://github.com/sanurielf/kvxopt
-  license: GPL-3.0-or-later
-  license_file: LICENSE
+  home: https://github.com/kvxopt/kvxopt
+  license: GPL-3.0-or-later  # [not win]
+  # suitesparse is part of the windows package
+  license: GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-3-Clause  # [win]
+  license_file:
+    - LICENSE
+    - suitesparse/LICENSE.txt  # [win]
   summary: Convex optimization package and Suite Sparse interface
-  doc_url: https://github.com/sanurielf/kvxopt
-  dev_url: https://github.com/sanurielf/kvxopt
+  doc_url: https://github.com/kvxopt/kvxopt
+  dev_url: https://github.com/kvxopt/kvxopt
 
 extra:
   recipe-maintainers:
