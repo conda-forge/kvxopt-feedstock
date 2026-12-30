@@ -30,6 +30,12 @@ export KVXOPT_SUITESPARSE_INC_DIR="${PREFIX}/include/suitesparse"
 
 export SETUPTOOLS_SCM_PRETEND_VERSION="$PKG_VERSION"
 
+# On macOS int64_t (long long) and Py_ssize_t (long) are distinct 64-bit types,
+# and recent clang versions reject mixing pointers to them.
+if [[ "${target_platform}" == osx-* ]]; then
+  export CFLAGS="${CFLAGS} -Wno-error=incompatible-pointer-types"
+fi
+
 $PYTHON -m pip install . -vv --no-deps --no-build-isolation
 
 cp src/C/kvxopt.h ${PREFIX}/include
