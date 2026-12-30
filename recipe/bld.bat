@@ -33,6 +33,7 @@ set "KVXOPT_SUITESPARSE_SRC_DIR=suitesparse"
 
 set SETUPTOOLS_SCM_PRETEND_VERSION=%PKG_VERSION%
 
-%PYTHON% setup.py install --single-version-externally-managed --record=record.txt
+%PYTHON% -m pip install . -vv --no-deps --no-build-isolation
+if errorlevel 1 exit 1
 
 copy src\C\kvxopt.h %LIBRARY_PREFIX%\include
